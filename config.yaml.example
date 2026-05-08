@@ -1,0 +1,93 @@
+# =============================================================================
+# CreatePPT config — EXAMPLE TEMPLATE
+#
+# Copy this file to `config.yaml` and customise it for your own deck:
+#   cp config.yaml.example config.yaml
+#
+# Your actual `config.yaml` is gitignored so your private customisations stay
+# local. Edit:
+#   - role / primary_directive        → who is the AI, what is the task
+#   - strict_constraints              → hard rules NotebookLM must follow
+#   - slide_deck.typography           → fonts and sizes
+#   - slide_deck.design_style         → colours, layout, effects
+# =============================================================================
+
+system_instructions:
+  role: "Expert Presentation Designer"
+  primary_directive: "Read '{pdf_name}' and generate a text outline strictly slide-by-slide. Maintain a clean, modern professional aesthetic appropriate for the source material."
+
+  # Hard rules. Each is fed to NotebookLM verbatim. Add / remove / reorder freely.
+  strict_constraints:
+    - rule_1: "ABSOLUTE 1-TO-1 PAGE MAPPING. If the source PDF has N pages, the output deck MUST have exactly N slides — one output slide per source page, in the same order. NEVER merge two or more source pages into a single slide. NEVER split a single source page into two or more slides. NEVER skip, drop, reorder, or duplicate pages. The slide-to-page count ratio must be exactly 1.00."
+    - rule_2: "TEXT CONDENSATION TO ~90%. Within each slide, condense the prose to approximately 90% of the source page's word count (target range: 85%–95%). Tighten phrasing only lightly — remove obvious filler and redundancy, but DO NOT merge with another slide and DO NOT drop any factual claim. This is per-slide compression, not deck-level summarization."
+    - rule_3: "DATA PRESERVATION (overrides rule_2). When condensing under rule_2, you MUST keep verbatim: every numeric value, percentage, p-value, confidence interval, hazard ratio, sample size, year, proper noun, technical term, citation, and footnote. Compression applies only to surrounding prose, never to data."
+    - rule_4: "NO SHADOWS WHATSOEVER. Do NOT apply drop shadows, soft shadows, inner shadows, glow effects, reflections, bevels, or any 3D effects to text, titles, images, charts, tables, shapes, or any other slide element. All elements must be perfectly flat."
+    - rule_5: "FLAT DESIGN ONLY. Use solid fills and clean outlines. No gradients on text. Header boxes may use a subtle horizontal gradient fill, but no shadow underneath."
+    - rule_6: "TITLES BOLD. Every slide title must be rendered in bold."
+    - rule_7: "DENSE-SLIDE OVERRIDE. If a slide's non-table prose (i.e., text that is NOT inside a table or chart) exceeds 50 words, override rule_2 and condense that slide's non-table prose to ~70% of the source word count (target range: 65%–75%). Text inside tables, charts, axis labels, and data callouts is exempt from this rule and from rule_2; it must be preserved verbatim per rule_3. Slides with ≤50 non-table words still follow rule_2 (90% target)."
+    - rule_8: "TRADEMARK / BRANDING REMOVAL. Strip all product trademarks, brand logos, and promotional branding from every slide — including: corner product logos, ® / ™ / ℠ symbols next to product names, sponsor logos, and decorative product-themed graphics. Keep names in plain text WITHOUT the ® or ™ marks. Do NOT remove journal logos in citations, scientific institution logos that are part of a figure's data attribution, or chart/figure content."
+
+slide_deck:
+  # `slides` is a sizing hint to NotebookLM (≤15 → SHORT, otherwise DEFAULT).
+  # The actual count is enforced by rule_1 above (matches PDF page count).
+  slides: 30
+  type: presenter                 # presenter | detailed
+  audience: general professionals
+  tone: professional
+  language: English
+
+  typography:
+    title_font_size: 28
+    title_bold: true
+    body_font_size: 20
+    english_font: Source Sans Pro
+    chinese_font: Noto Sans CJK
+
+  # ---------------------------------------------------------------------------
+  # Replace the colour values below with your own palette. The example below is
+  # a neutral warm-grey + accent scheme — change to brand colours as needed.
+  # ---------------------------------------------------------------------------
+  design_style:
+    aesthetic: "Modern professional: clean white background, dark gray body text, a single warm accent for emphasised phrases and statistics, and warm neutral header boxes. Flat design — absolutely no shadows, glows, reflections, bevels, or 3D effects on any element (text, images, charts, tables, shapes)."
+    primary_heading_color: "#2C2C2C"             # main heading / body text
+    highlight_color_stats: "#E89B3C"             # accent for stats / key phrases
+    highlight_color_structural: "#8B7355"        # secondary highlight
+    background_color: "#FFFFFF"
+    accent_color: "#E89B3C"
+    border_style: rounded_box
+    layout: two_column_comparison
+    header_background_gradient_start: "#6B5D52"  # header box gradient (left)
+    header_background_gradient_end: "#A89A8C"    # header box gradient (right)
+    header_background: "#8B7868"                 # fallback flat colour
+    header_text_color: "#FFFFFF"
+    chart_bar_color: "#E89B3C"
+    table_header_background: "#8B7868"
+    table_header_text_color: "#FFFFFF"
+    effects:
+      shadows: false
+      glow: false
+      reflection: false
+      bevel: false
+      three_d: false
+      text_shadow: false
+      image_shadow: false
+
+  output_format_template:
+    instruction: "Output strictly page by page using the following Markdown structure:"
+    template: |
+      ---
+      ## Slide [Page Number]: [Exact Original Title]
+
+      **Content:**
+      - [Bullet points extracting all text, data, and key points from the slide]
+
+      **[Visual / Chart Description]:**
+      > [Briefly describe the chart, image, or diagram shown on the slide, if any]
+
+      *References/Footnotes:* [Insert all fine print and footnotes here]
+      ---
+
+  citation_footer:
+    enabled: true
+    font_weight: bold
+    format: "Author et al. Journal. Year;Vol(Issue):Article."

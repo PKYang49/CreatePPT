@@ -1,0 +1,36 @@
+# Local config (private — copy from config.yaml.example)
+config.yaml
+
+# Source / output assets — never commit
+*.pdf
+*.pptx
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Credentials / secrets (NotebookLM tokens live in ~/.notebooklm by default,
+# outside the repo — but block any local copies just in case)
+.env
+.env.*
+storage_state.json
+*.token
